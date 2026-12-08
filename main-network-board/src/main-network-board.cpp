@@ -1,0 +1,59 @@
+/**
+ * @file main-network-board.cpp
+ * @author your name (you@domain.com)
+ * @brief
+ * @version 0.1
+ * @date 2026-12-09
+ *
+ * @copyright Copyright (c) 2026
+ *
+ */
+
+#include "main-network-board.hpp"
+
+#include <cstdint>
+#include <stdio.h>
+
+TX_THREAD main_network_board_Thread;
+void main_network_board(ULONG thread_input);
+
+#define MNB_APP_STACK_SIZE                  256
+#define MNB_APP_THREAD_PRIO                 9
+#define MNB_APP_THREAD_PREEMPTION_THRESHOLD MNB_APP_THREAD_PRIO
+#define MNB_APP_THREAD_TIME_SLICE           TX_NO_TIME_SLICE
+#define MNB_APP_THREAD_AUTO_START           TX_AUTO_START
+#define MNB_APP_THREAD_DONT_START           TX_DONT_START
+
+UINT main_network_board_init(VOID *memory_ptr) {
+  TX_BYTE_POOL *byte_pool = (TX_BYTE_POOL *)memory_ptr;
+  CHAR *pointer;
+
+  if (tx_byte_allocate(byte_pool, (VOID **)&pointer, MNB_APP_STACK_SIZE, TX_NO_WAIT) !=
+      TX_SUCCESS) {
+    printf("MNB pool allocate errorn\n");
+    return APP_ERROR;
+  }
+
+  if (tx_thread_create(
+          &main_network_board_Thread,
+          (CHAR *)"MNB Thread",
+          main_network_board,
+          0,
+          pointer,
+          MNB_APP_STACK_SIZE,
+          MNB_APP_THREAD_PRIO,
+          MNB_APP_THREAD_PREEMPTION_THRESHOLD,
+          MNB_APP_THREAD_TIME_SLICE,
+          MNB_APP_THREAD_AUTO_START
+      )) {
+    printf("MNB thread initializing error \n");
+    return APP_ERROR;
+  }
+
+  return APP_SUCCESS;
+}
+
+void main_network_board(ULONG thread_input) {
+  while (1) {
+  };
+}
