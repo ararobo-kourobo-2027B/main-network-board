@@ -45,7 +45,7 @@ UINT main_network_board_init(VOID *memory_ptr) {
           MNB_APP_THREAD_PREEMPTION_THRESHOLD,
           MNB_APP_THREAD_TIME_SLICE,
           MNB_APP_THREAD_AUTO_START
-      )) {
+      )!=TX_SUCCESS) {
     printf("MNB thread initializing error \n");
     return APP_ERROR;
   }
