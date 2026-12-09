@@ -55,5 +55,6 @@ UINT main_network_board_init(VOID *memory_ptr) {
 
 void main_network_board(ULONG thread_input) {
   while (1) {
+    tx_thread_sleep(1);
   };
 }

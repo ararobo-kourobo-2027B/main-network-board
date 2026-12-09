@@ -1,0 +1,3 @@
+[submodule "can-ip"]
+	path = can-ip
+	url = https://github.com/ararobo-kourobo-2027B/can-ip
