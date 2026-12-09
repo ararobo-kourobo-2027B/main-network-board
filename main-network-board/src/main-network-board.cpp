@@ -10,6 +10,7 @@
  */
 
 #include "main-network-board.hpp"
+#include "can-ip.hpp"
 
 #include <cstdint>
 #include <stdio.h>
