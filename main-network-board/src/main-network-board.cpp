@@ -10,7 +10,11 @@
  */
 
 #include "main-network-board.hpp"
+#include "can-ip-client.hpp"
 #include "can-ip.hpp"
+
+can_ip::ip_client client;
+can_ip::can_IPv4 my_ip = {STATIC_IPv4_SERVER};
 
 #include <cstdint>
 #include <stdio.h>
@@ -46,10 +50,16 @@ UINT main_network_board_init(VOID *memory_ptr) {
           MNB_APP_THREAD_PREEMPTION_THRESHOLD,
           MNB_APP_THREAD_TIME_SLICE,
           MNB_APP_THREAD_AUTO_START
-      )!=TX_SUCCESS) {
+      ) != TX_SUCCESS) {
     printf("MNB thread initializing error \n");
     return APP_ERROR;
   }
+
+  nx_system_initialize();
+  client.init("main packet");
+  client.set_my_static_ip(my_ip, "ip thread");
+  client.create_UDP_socket("main socket", 11);
+  client.send_socket(my_ip, 11);
 
   return APP_SUCCESS;
 }
