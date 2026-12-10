@@ -56,9 +56,9 @@ UINT main_network_board_init(VOID *memory_ptr) {
   }
 
   nx_system_initialize();
-  client.init("main packet");
-  client.set_my_static_ip(my_ip, "ip thread");
-  client.create_UDP_socket("main socket", 11);
+  client.init();
+  client.set_my_static_ip(my_ip);
+  client.create_UDP_socket(my_ip, 11);
   client.send_socket(my_ip, 11);
 
   return APP_SUCCESS;
