@@ -55,10 +55,15 @@ UINT main_network_board_init(VOID *memory_ptr) {
     return APP_ERROR;
   }
 
-  nx_system_initialize();
   client.init();
   client.set_my_static_ip(my_ip);
   client.create_UDP_socket(my_ip, 11);
+
+  can_ip::can_ip_add_bus(&hfdcan1);
+  can_ip::can_ip_add_bus(&hfdcan2);
+  can_ip::can_ip_add_bus(&hfdcan3);
+  can_ip::can_ip_init();
+
   client.send_socket(my_ip, 11);
 
   return APP_SUCCESS;
