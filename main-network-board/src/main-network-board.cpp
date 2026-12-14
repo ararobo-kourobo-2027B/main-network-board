@@ -59,10 +59,10 @@ UINT main_network_board_init(VOID *memory_ptr) {
   client.set_my_static_ip(my_ip);
   client.create_UDP_socket(my_ip, 11);
 
-  can_ip::can_ip_add_bus(&hfdcan1);
-  can_ip::can_ip_add_bus(&hfdcan2);
-  can_ip::can_ip_add_bus(&hfdcan3);
-  can_ip::can_ip_init();
+  can_ip::add_bus(&hfdcan1, can_ip::fifo0);
+  can_ip::add_bus(&hfdcan2, can_ip::fifo1);
+  can_ip::add_bus(&hfdcan3, can_ip::fifo1);
+  can_ip::init();
 
   client.send_socket(my_ip, 11);
 
