@@ -14,7 +14,7 @@
 #include "can-ip.hpp"
 
 can_ip::ip_client client;
-can_ip::can_IPv4 my_ip = {STATIC_IPv4_SERVER};
+can_ip::can_IPv4 my_ip;
 
 #include <cstdint>
 #include <stdio.h>
@@ -55,15 +55,15 @@ UINT main_network_board_init(VOID *memory_ptr) {
     return APP_ERROR;
   }
 
-  client.init();
-  client.set_my_static_ip(my_ip);
-  client.create_UDP_socket(my_ip, 11);
-
   can_ip::add_bus(&hfdcan1, can_ip::fifo0);
   can_ip::add_bus(&hfdcan2, can_ip::fifo1);
   can_ip::add_bus(&hfdcan3, can_ip::fifo1);
   can_ip::init();
 
+  client.init();
+  client.get_my_bus(can_ip::present_bus(1));
+  my_ip = client.set_my_ip();
+  client.create_UDP_socket(my_ip, 11);
   client.send_socket(my_ip, 11);
 
   return APP_SUCCESS;
