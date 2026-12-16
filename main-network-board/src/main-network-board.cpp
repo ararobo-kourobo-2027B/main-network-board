@@ -20,14 +20,14 @@ can_ip::can_IPv4 my_ip;
 #include <stdio.h>
 
 TX_THREAD main_network_board_Thread;
-void main_network_board(ULONG thread_input);
+VOID main_network_board(ULONG thread_input);
 
-#define MNB_APP_STACK_SIZE                  256
-#define MNB_APP_THREAD_PRIO                 9
-#define MNB_APP_THREAD_PREEMPTION_THRESHOLD MNB_APP_THREAD_PRIO
-#define MNB_APP_THREAD_TIME_SLICE           TX_NO_TIME_SLICE
-#define MNB_APP_THREAD_AUTO_START           TX_AUTO_START
-#define MNB_APP_THREAD_DONT_START           TX_DONT_START
+constexpr uint32_t MNB_APP_STACK_SIZE                  = 256;
+constexpr uint32_t MNB_APP_THREAD_PRIO                 = 9;
+constexpr uint32_t MNB_APP_THREAD_PREEMPTION_THRESHOLD = MNB_APP_THREAD_PRIO;
+constexpr uint32_t MNB_APP_THREAD_TIME_SLICE           = TX_NO_TIME_SLICE;
+constexpr uint32_t MNB_APP_THREAD_AUTO_START           = TX_AUTO_START;
+constexpr uint32_t MNB_APP_THREAD_DONT_START           = TX_DONT_START;
 
 UINT main_network_board_init(VOID *memory_ptr) {
   TX_BYTE_POOL *byte_pool = (TX_BYTE_POOL *)memory_ptr;
@@ -35,7 +35,7 @@ UINT main_network_board_init(VOID *memory_ptr) {
 
   if (tx_byte_allocate(byte_pool, (VOID **)&pointer, MNB_APP_STACK_SIZE, TX_NO_WAIT) !=
       TX_SUCCESS) {
-    printf("MNB pool allocate errorn\n");
+    printf("MNB pool allocate error\n");
     return APP_ERROR;
   }
 
@@ -51,7 +51,7 @@ UINT main_network_board_init(VOID *memory_ptr) {
           MNB_APP_THREAD_TIME_SLICE,
           MNB_APP_THREAD_AUTO_START
       ) != TX_SUCCESS) {
-    printf("MNB thread initializing error \n");
+    printf("MNB thread initializing error\n");
     return APP_ERROR;
   }
 
