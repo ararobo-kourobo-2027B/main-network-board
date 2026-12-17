@@ -55,13 +55,12 @@ UINT main_network_board_init(VOID *memory_ptr) {
     return APP_ERROR;
   }
 
-  can_ip::add_bus(&hfdcan1, can_ip::fifo0);
-  can_ip::add_bus(&hfdcan2, can_ip::fifo1);
-  can_ip::add_bus(&hfdcan3, can_ip::fifo1);
+  can_ip::add_bus(&hfdcan1, can_ip::can_fifo_e::fifo0);
+  can_ip::add_bus(&hfdcan2, can_ip::can_fifo_e::fifo1);
+  can_ip::add_bus(&hfdcan3, can_ip::can_fifo_e::fifo1);
   can_ip::init();
 
-  client.init();
-  client.set_my_bus(can_ip::present_bus(1));
+  client.init(can_ip::present_bus(1));
   my_ip = client.get_my_ip();
   client.create_UDP_socket(my_ip, 11);
   client.send_socket(my_ip, 11);
