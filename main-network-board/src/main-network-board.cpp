@@ -13,6 +13,8 @@
 #include "can-ip-client.hpp"
 #include "can-ip.hpp"
 
+#include "rng.h"
+
 can_ip::ip_client client;
 can_ip::can_IPv4 my_ip;
 
@@ -58,7 +60,7 @@ UINT main_network_board_init(VOID *memory_ptr) {
   can_ip::add_bus(&hfdcan1, can_ip::can_fifo_e::fifo0);
   can_ip::add_bus(&hfdcan2, can_ip::can_fifo_e::fifo1);
   can_ip::add_bus(&hfdcan3, can_ip::can_fifo_e::fifo1);
-  can_ip::init();
+  can_ip::init(&hrng);
 
   client.init(can_ip::present_bus(1));
   my_ip = client.get_my_ip();
