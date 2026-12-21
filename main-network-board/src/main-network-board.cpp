@@ -16,7 +16,7 @@
 #include "rng.h"
 
 can_ip::ip_client client;
-can_ip::can_IPv4 my_ip;
+can_ip::can_IPv4_t my_ip;
 
 #include <cstdint>
 #include <stdio.h>
