@@ -11,11 +11,13 @@
 
 #include "main-network-board.hpp"
 #include "can-ip-client.hpp"
+#include "can-ip-server.hpp"
 #include "can-ip.hpp"
 
 #include "rng.h"
 
 can_ip::ip_client client;
+can_ip::ip_server server;
 can_ip::can_IPv4_t my_ip;
 
 #include <cstdint>
@@ -57,10 +59,22 @@ UINT main_network_board_init(VOID *memory_ptr) {
     return APP_ERROR;
   }
 
+  can_ip::node_descriptor_t node = {
+      .location    = can_ip::node_location_e::CHASSIS,
+      .detail      = can_ip::node_detail_e::FRONT,
+      .role        = can_ip::node_role_e::MOTOR,
+      .instance_id = 1,
+  };
+
   can_ip::add_bus(&hfdcan1, can_ip::can_fifo_e::fifo0);
   can_ip::add_bus(&hfdcan2, can_ip::can_fifo_e::fifo1);
   can_ip::add_bus(&hfdcan3, can_ip::can_fifo_e::fifo1);
   can_ip::init(&hrng);
+
+  server.add_bus(can_ip::present_bus(1));
+  server.add_bus(can_ip::present_bus(2));
+  server.add_bus(can_ip::present_bus(3));
+  server.init();
 
   client.init(can_ip::present_bus(1));
   my_ip = client.get_my_ip();
