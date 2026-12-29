@@ -18,7 +18,7 @@
 #include "fdcan.h"
 #include "rng.h"
 
-can_ip::master_stm32 bus_master(&hrng, &hfdcan1, &hfdcan2, &hfdcan3);
+can_ip::master bus_master(&hrng, &hfdcan1, &hfdcan2, &hfdcan3);
 
 #include "rng.h"
 
